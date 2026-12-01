@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html pt="pt-BR">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="JS/script.js" defer></script>
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Investimentos</title>
+</head>
+<body>
+<nav >
+        <div class="navegacao">
+            <h1>Cental de Utilidades</h1>
+        </div>
+        <div class="navegacaolink">
+            <a href="index.html">Inicio </a>
+                        <div class="dropdown">
+                        <button class="dropdown-btn" aria-expanded="false" aria-haspopup="true">
+                        Ferramentas ▾
+                        </button>
+                        <ul class="dropdown-menu">
+                        <li><a href="calculadora_de_desconto.html">Calculadora de desconto</a></li>
+                        <li><a href="parcelas.html">Calculadora de parcelas</a></li>
+                        <li><a href="investimentos.html">Simulador de investimentos</a></li>
+                        <li><a href="despesas.html">Divisor de despesas</a></li>
+                        </ul>
+                    </div>
+            <a href="sobre.html">Sobre</a>
+        </div>
+    </nav>
+    <header>
+        
+        <div class="cabeçalho_texto">
+        <h1>Central de Utlidades</h1>
+        <p>Ferramentas básicas a um clique de distância. Acesse, de forma prática, as ferramentas asseguir</p>
+        </div>
+        <div class="cabeçalho_img">
+        <img src="IMG/Central.jpg" alt="islustração para página">
+        </div>
+    </header>
+
+<main class="ferramenta">
+    <section class="calc-card investimentos">
+        <div class="calc-titulo">
+            <div class="calc-icone">
+                <svg width="28" height="28" viewBox="0 0 28 28" fill="currentColor" aria-hidden="true">
+                    <rect x="3" y="15" width="6" height="10" rx="1"/>
+                    <rect x="11" y="9" width="6" height="16" rx="1"/>
+                    <rect x="19" y="3" width="6" height="22" rx="1"/>
+                </svg>
+            </div>
+            <div>
+                <h2>Simulador de Investimentos</h2>
+                <p>Simule o crescimento de um investimento ao longo do tempo.</p>
+            </div>
+        </div>
+
+        <form id="simulaInvestimento" name="simulaInvestimento" action="#">
+            <div class="campo">
+                <label for="inicial">Investimento inicial (R$)</label>
+                <input type="text" id="inicial" name="inicial">
+            </div>
+            <div class="campo">
+                <label for="aporte">Aporte mensal (R$)</label>
+                <input type="text" id="aporte" name="aporte">
+            </div>
+            <div class="campo">
+                <label for="taxa">Taxa de rendimento mensal (%)</label>
+                <input type="text" id="taxa" name="taxa">
+            </div>
+            <div class="campo">
+                <label for="periodo">Período (meses)</label>
+                <input type="text" id="periodo" name="periodo">
+            </div>
+            <input type="submit" value="Simular Investimento" onclick="investimentos()">
+        </form>
+    </section>
+</main> 
+
+<footer>
+        <p>© <span id="ano"></span> - Central de Utilidades</p>
+    </footer>
+</body>
+</html>

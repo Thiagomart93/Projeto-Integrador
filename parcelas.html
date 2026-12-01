@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html pt="pt-BR">
+    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="JS/script.js" defer></script>
+    <link rel="stylesheet" href="CSS/style.css">
+    <title>Parcelas</title>
+</head>
+<body>
+<nav >
+        <div class="navegacao">
+            <h1>Cental de Utilidades</h1>
+        </div>
+        <div class="navegacaolink">
+            <a href="index.html">Inicio </a>
+                        <div class="dropdown">
+                        <button class="dropdown-btn" aria-expanded="false" aria-haspopup="true">
+                        Ferramentas ▾
+                        </button>
+                        <ul class="dropdown-menu">
+                        <li><a href="calculadora_de_desconto.html">Calculadora de desconto</a></li>
+                        <li><a href="parcelas.html">Calculadora de parcelas</a></li>
+                        <li><a href="investimentos.html">Simulador de investimentos</a></li>
+                        <li><a href="despesas.html">Divisor de despesas</a></li>
+                        </ul>
+                    </div>
+            <a href="sobre.html">Sobre</a>
+        </div>
+    </nav>
+    <header>
+        
+        <div class="cabeçalho_texto">
+        <h1>Central de Utlidades</h1>
+        <p>Ferramentas básicas a um clique de distância. Acesse, de forma prática, as ferramentas asseguir</p>
+        </div>
+        <div class="cabeçalho_img">
+        <img src="IMG/Central.jpg" alt="islustração para página">
+        </div>
+    </header>
+
+<main class="ferramenta">
+    <section class="calc-card parcelas">
+        <div class="calc-titulo">
+            <div class="calc-icone">÷</div>
+            <div>
+                <h2>Calculadora de Parcelas</h2>
+                <p>Descubra o valor de cada parcela da sua compra.</p>
+            </div>
+        </div>
+
+        <form id="formParcela" name="formParcela" action="#">
+            <label for="valor">Valor da compra (R$):</label>
+            <input type="text" id="valor" name="valor"><br>
+            <label for="parcelas">Número de parcelas:</label>
+            <input type="text" id="parcelas" name="parcelas">
+            <input type="submit" value="Calcular" onclick="calcularParcela()">
+        </form>
+    </section>
+</main>
+
+<footer>
+        <p>© <span id="ano"></span> - Central de Utilidades</p>
+    </footer>
+</body>
+</html>

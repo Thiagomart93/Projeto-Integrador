@@ -1,0 +1,408 @@
+nav {
+    display: flex;
+    gap: 100px;
+    background-color: #111715;
+    justify-content: space-between;
+    align-items: center;
+    padding: 5px;
+    border-radius: 5px;
+}
+
+.navegacaolink{
+    padding-right: 20px;
+    
+}
+
+.navegacaolink a {
+    color: #7EE0A8;
+    text-decoration: none;
+    padding: 20px;
+    font-size: 20px;
+}
+
+.navegacaolink a:hover{
+    color: #ffffff;
+}
+
+.navegacao h1 {
+    font-size: 26px;
+    margin: 0px;
+    padding-left: 20px;
+    color: #E8F0EC;
+    
+}
+header{
+    display: flex;
+    background-color: #1E2A25;
+    justify-content: center;
+    align-items: center;
+    gap: 35px;
+    border-radius: 5px;
+    color: #F1F5F3;
+}
+
+.cabeçalho_img img{
+    max-width: 120px;
+    border-radius: 15px;
+    
+}
+
+.cabeçalho_texto{
+    max-width: 300px;
+}
+ .cabeçalho_texto h1{ 
+    text-align: center; 
+ }
+.cabeçalho_texto p{ 
+    text-align: justify;
+}
+
+ .container{
+
+    display: grid;
+    grid-template-columns: 2fr 2fr;
+    gap: 20px;
+    background-color: #34403B;
+    border-radius: 5px;
+
+ }
+
+ .container img{
+    max-width: 100px;
+    border-radius: 10px;
+    margin-top: 20px;
+ }
+
+ .container section{
+    margin: 30px;
+    background-color: #F3F8F5;
+    border-radius: 10px;
+    padding: 8px;
+    display: flex;
+    align-items: flex-start;
+    gap: 16px;
+    padding-bottom: 30px;
+       
+ }
+
+ .container a{
+    text-decoration: none;
+    background-color:#15803D;
+    color: white;
+    padding: 5px;
+    border-radius: 22px; 
+    
+ }
+
+ .container a:hover{
+    background-color: #166534;
+   
+ }  
+
+ .iten1{
+    border-style: solid;
+    border-width: 0px 0px 0px 5px;
+    color: #17201C;
+    border-color: #2DD4BF;
+ }
+
+ .iten2{
+    border-style: solid;
+    border-width: 0px 0px 0px 5px;
+    color: #17201C;
+    border-color: #4ADE80;
+ }
+
+ .iten3{
+    border-style: solid;
+    border-width: 0px 0px 0px 5px;
+    color: #17201C;
+    border-color: #3B82F6;
+ }
+
+  .iten4{
+    border-style: solid;
+    border-width: 0px 0px 0px 5px;
+    color: #17201C;
+    border-color: #F59E0B;
+ }
+
+
+ footer {
+    
+    background-color: #111715;
+    border-radius: 5px;
+    text-align: center;
+    padding: 5px;
+    color: #E8F0EC;
+}
+
+body{
+    background-color: #0b110fe2;
+    min-height: 100vh; display: flex; flex-direction: column; }
+main.ferramenta { flex: 1;
+}
+
+/* parte do botão ferramentas */
+
+.dropdown {
+  position: relative;        /* o submenu se posiciona em relação a este bloco */
+  display: inline-block;
+}
+
+.dropdown-btn {
+  background: none;
+  border: none;
+  color: #7EE0A8;
+  font-size: 18px;
+  cursor: pointer;
+}
+.dropdown-btn:hover { color: #fff; }
+
+.dropdown-menu {
+  display: none;             /* escondido por padrão */
+  position: absolute;
+  top: 100%;
+  right: 0;                  /* use left: 0 se o item estiver no lado esquerdo */
+  min-width: 220px;
+  margin: 8px 0 0;
+  padding: 6px 0;
+  list-style: none;
+  background: #111715;
+  border: 1px solid #2DD4BF;
+  border-radius: 8px;
+  z-index: 100;              /* para ficar por cima do resto da página */
+}
+
+.dropdown-menu.aberto { display: block; }
+
+.dropdown-menu a {
+  display: block;
+  padding: 10px 16px;
+  color: #E8F0EC;
+  text-decoration: none;
+}
+.dropdown-menu a:hover {
+  background: #1E2A25;
+  color: #7EE0A8;
+}
+
+/*fim da parte de ferramentas */
+
+.ferramenta {
+  width: 100%;
+  max-width: 560px;
+  margin: 0 auto;
+  padding: 24px 20px 40px;
+  box-sizing: border-box;
+}
+
+.calc-card {
+  padding: 28px 28px 28px 34px;
+  background: #F3F8F5;
+  color: #17201C;
+  border-radius: 12px;
+  box-shadow: inset 6px 0 0 #2DD4BF;
+}
+
+.calc-titulo { display: flex; align-items: center; gap: 14px; margin-bottom: 8px; }
+.calc-icone {
+  flex: none;
+  width: 52px; height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  background: #CFEFE8;
+  color: #085041;
+  border-radius: 12px;
+  font-size: 26px; font-weight: 700;
+}
+.calc-titulo h2 { margin: 0; font-size: 22px; }
+.calc-titulo p { margin: 4px 0 0; font-size: 14px; color: #3D4F46; }
+
+#calculaDesconto br { display: none; }   /* os <br> deixam de ser necessários */
+
+#calculaDesconto label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+#calculaDesconto input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  color: #17201C;
+  background: #fff;
+  border: 1px solid #B7C7BE;
+  border-radius: 8px;
+}
+#calculaDesconto input[type="text"]:focus {
+  outline: none;
+  border-color: #15803D;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.25);
+}
+
+#calculaDesconto input[type="submit"] {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px;
+  font-size: 16px;
+  color: #fff;
+  background: #15803D;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+#calculaDesconto input[type="submit"]:hover { background: #166534; }
+/*aspectos do card parcelas*/
+.calc-card.parcelas { box-shadow: inset 6px 0 0 #4ADE80; }
+.calc-card.parcelas .calc-icone { background: #D6F0D9; color: #27500A; }
+
+.calc-card  label {
+  display: block;
+  margin: 18px 0 6px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.calc-card input[type="text"] {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 12px;
+  font-size: 16px;
+  color: #17201C;
+  background: #fff;
+  border: 1px solid #B7C7BE;
+  border-radius: 8px;
+}
+
+.calc-card input[type="text"]:focus {
+  outline: none;
+  border-color: #15803D;
+  box-shadow: 0 0 0 3px rgba(21, 128, 61, 0.25);
+}
+
+.calc-card input[type="submit"] {
+  width: 100%;
+  margin-top: 22px;
+  padding: 13px;
+  font-size: 16px;
+  color: #fff;
+  background: #15803D;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+}
+.calc-card input[type="submit"]:hover { background: #166534; }
+/* Fim dos aspectos do card parcelas*/
+
+.calc-card.investimentos {
+   box-shadow: inset 6px 0 0 #3B82F6; }
+.calc-card.investimentos .calc-icone { 
+  background: #D6E4F7; color: #0C447C; }
+
+  .calc-card.divisor { 
+    box-shadow: inset 6px 0 0 #F59E0B; }
+.calc-card.divisor .calc-icone { 
+  background: #F8E6C4; color: #633806; }
+
+ferramenta.sobre-pagina { max-width: 760px; }
+
+.calc-card.sobre { box-shadow: inset 6px 0 0 #2DD4BF; }
+.calc-card.sobre .calc-icone { background: #CFEFE8; color: #085041; }
+
+.calc-card.sobre h3 {
+  margin: 22px 0 6px;
+  font-size: 17px;
+  color: #14532D;
+}
+.calc-card.sobre p { line-height: 1.6; }
+.calc-card.sobre ul { margin: 6px 0; padding-left: 22px; line-height: 1.8; }
+
+/*  RESPONSIVIDADE  */
+
+/*  imagens  */
+*, *::before, *::after { box-sizing: border-box; }
+img { max-width: 100%; height: auto; }
+
+/* TABLET:*/
+@media (max-width: 1024px) {
+  .cabeçalho_img img { width: 120px; }
+
+  .container {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+    padding: 20px;
+  }
+  .container section img { width: 90px; flex: none; }
+  .container section h2 { font-size: 18px; }
+}
+
+
+@media (max-width: 600px) {
+
+  /* menu*/
+  nav {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 16px;
+  }
+  .navegacao h1 { font-size: 20px; }
+  .navegacaolink {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+  }
+  .navegacaolink a, .dropdown-btn { padding: 6px 4px; }
+
+  /* submenu centralizado */
+  .dropdown-menu {
+    left: 50%;
+    right: auto;
+    transform: translateX(-50%);
+    width: 260px;
+    max-width: calc(100vw - 32px);
+  }
+
+  /* cabeçalho: texto em cima, imagem embaixo */
+  header {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    gap: 12px;
+    padding: 16px;
+  }
+  .cabeçalho_texto { width: 100%; }
+  .cabeçalho_texto h1 { font-size: 24px; }
+  .cabeçalho_texto p { text-align: center; }
+  .cabeçalho_img img { width: 100px; }
+
+  /* página inicial*/
+  .container {
+    grid-template-columns: 1fr;
+    gap: 16px;
+    padding: 16px;
+  }
+  .container section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 10px;
+  }
+
+  /* páginas das ferramentas */
+  .ferramenta { padding: 16px 12px 32px; }
+  .calc-card { padding: 20px 16px 20px 22px; }
+  .calc-icone { width: 44px; height: 44px; font-size: 22px; }
+  .calc-titulo h2 { font-size: 19px; }
+  .calc-card.investimentos form { grid-template-columns: 1fr; }
+  .calc-card.sobre h3 { font-size: 16px; }
+
+  footer { padding: 14px 12px; font-size: 14px; }
+}
