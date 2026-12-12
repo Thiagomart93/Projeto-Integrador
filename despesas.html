@@ -50,11 +50,25 @@
             </div>
         </div>
 
-        <form id="divideDespesas" name="divideDespesas" action="#">
+        <form id="formDespesas" name="formDespesas" action="#">
             <label for="pessoas">Quantidade de pessoas:</label>
-            <input type="text" id="pessoas" name="pessoas"><br>
-            <input type="submit" value="Dividir Despesas" onclick="dividirDespesas()">
+            <input type="text" id="pessoas" name="pessoas">
+
+            <label for="descricao">Descrição da despesa:</label>
+            <input type="text" id="descricao" name="descricao">
+
+            <label for="valor">Valor da despesa (R$):</label>
+            <input type="text" id="valor" name="valor">
+
+            <input type="submit" value="Adicionar despesa">
         </form>
+
+        <p class="aviso" id="aviso"></p>
+
+        <h3 class="titulo-lista">Despesas cadastradas</h3>
+        <ul class="lista-despesas" id="listaDespesas"></ul>
+
+        <div class="resultado" id="resultado"></div>
     </section>
 </main>
 
