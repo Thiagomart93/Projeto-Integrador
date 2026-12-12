@@ -1,31 +1,23 @@
-function calcularDesconto() {
-    let preco = document.calculaDesconto.preco.value;
-    let desconto = document.calculaDesconto.desconto.value;
-    let resultado = Number(preco) * Number(desconto) / 100; 
-    let valorFinal = preco - resultado;
-    alert("O valor final do produto ficou: " + valorFinal + " e o valor do desconto é " + resultado + "Reais");
 
-}
-//fim calculo de desconto
 //footer da página
 document.getElementById('ano').textContent = new Date().getFullYear();
 // fim
 //inicio do dropdown 
-//linha de cima
+//LINHA DE CIMA
 const botao = document.querySelector('.dropdown-btn');
 const menu = document.querySelector('.dropdown-menu');
-// abre e fecha ao clicar em "Ferramentas"
+// ABRE E FECHA AO CLICAR EM FERRAMENTAS
 botao.addEventListener('click', (e) => {
 e.stopPropagation();
 const aberto = menu.classList.toggle('aberto');
 botao.setAttribute('aria-expanded', aberto);
 });
-// fecha ao clicar fora do menu
+// FECHA AO CLICAR FORA DO MENU
 document.addEventListener('click', () => {
 menu.classList.remove('aberto');
 botao.setAttribute('aria-expanded', 'false');
 });
-// fecha ao apertar Esc
+// FECHA AO APERTAR ESC
 document.addEventListener('keydown', (e) => {
 if (e.key === 'Escape') {
 menu.classList.remove('aberto');
@@ -33,92 +25,250 @@ botao.setAttribute('aria-expanded', 'false');
   }
 });
 
+/* FUNÇÕES AUXILIARES (reaproveitadas das etapas anteriores) */
 
-//calculo da parcela 
-
-function calcularParcela(){
-
-    let valor = document.formParcela.valor.value;
-    let parcela = document.formParcela.parcelas.value;
-    if(parcela == 0){ 
-
-            alert("Insira o valor da Parcela");
-
-    } else {
-    
-    let resultado = Number (valor) / Number (parcela);
-
-    alert(" O valor das parcelas ficou em: "+ resultado.toFixed(2) +
-         " Reais. Valor do produto é: "+ valor + "  Reais. E está divido em: " + parcela + " parcelas.");
-  }
+function lerNumero(texto){
+    return Number(String(texto).replace(",", "."));
 }
 
-// Investimentos 
+function moeda(valor){
+    return valor.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+}
 
-function investimentos(){
+function calcularPrecoFinal(preco, desconto){
+    return preco - (preco * desconto / 100);
+}
 
-    let inicial = Number(document.simulaInvestimento.inicial.value);
-    let aporte = Number(document.simulaInvestimento.aporte.value);
-    let taxa = Number(document.simulaInvestimento.taxa.value);
-    let periodo = Number(document.simulaInvestimento.periodo.value);
+function calcularValorParcela(valor, parcelas){
+    return valor / parcelas;
+}
 
-    if(periodo == 0){
+function calcularSaldoFinal(inicial, aporte, taxa, meses){
+    let saldo = inicial;
+    for(let mes = 1; mes <= meses; mes++){
+        saldo = saldo + (saldo * taxa / 100);  // rendimento primeiro
+        saldo = saldo + aporte;                // aporte no fim do mês
+    }
+    return saldo;
+}
 
-        alert("Insira o período em meses");
+function somarDespesas(lista){
+    let total = 0;
+    for(let i = 0; i < lista.length; i++){
+        total += lista[i].valor;
+    }
+    return total;
+}
 
-    } else {
+/*  EXIBIÇÃO NA PÁGINA */
 
-        let saldo = inicial;
+function mostrarErro(mensagem){
+    const area = document.getElementById("resultado");
+    area.className = "resultado erro";
+    area.textContent = mensagem;
+}
 
-        for(let mes = 1; mes <= periodo; mes++){
-            saldo = saldo + (saldo * taxa / 100);  
-            saldo = saldo + aporte;                
+function criarLinha(classe, rotulo, valor){
+    const linha = document.createElement("div");
+    linha.className = classe;
+    const r = document.createElement("span");
+    r.textContent = rotulo;
+    const v = document.createElement("strong");
+    v.textContent = valor;
+    linha.append(r, v);
+    return linha;
+}
+
+// linhas: lista de pares 
+function mostrarResultado(titulo, linhas, rotuloFinal, valorFinal){
+    const area = document.getElementById("resultado");
+    area.className = "resultado ok";
+    area.textContent = "";
+
+    const topo = document.createElement("div");
+    topo.className = "res-topo";
+    topo.textContent = "✓ " + titulo;
+    area.appendChild(topo);
+
+    for(let i = 0; i < linhas.length; i++){
+        area.appendChild(criarLinha("res-linha", linhas[i][0], linhas[i][1]));
+    }
+    area.appendChild(criarLinha("res-final", rotuloFinal, valorFinal));
+}
+
+/*  CALCULADORA DE DESCONTO */
+
+const formDesconto = document.getElementById("calculaDesconto");
+
+if(formDesconto){
+    formDesconto.addEventListener("submit", function(evento){
+        evento.preventDefault();   // impede o recarregamento da página
+
+        const preco = lerNumero(document.getElementById("preco").value);
+        const desconto = lerNumero(document.getElementById("desconto").value);
+
+        if(isNaN(preco) || preco <= 0){
+            mostrarErro("Informe um preço válido, maior que zero (ex.: 200,00).");
+        } else if(isNaN(desconto) || desconto < 0 || desconto > 100){
+            mostrarErro("Informe um desconto entre 0 e 100.");
+        } else {
+            const precoFinal = calcularPrecoFinal(preco, desconto);
+            mostrarResultado("Resultado",
+                [["Preço original:", moeda(preco)],
+                 ["Desconto (" + desconto + "%):", moeda(preco - precoFinal)]],
+                "Preço final:", moeda(precoFinal));
         }
+    });
+}
 
-        let investido = inicial + (aporte * periodo);
-        let rendimento = saldo - investido;
+/*CALCULADORA DE PARCELAS*/
 
-        alert(" Total investido: " + investido.toFixed(2) +
-              " Reais. Rendimento: " + rendimento.toFixed(2) +
-              " Reais. Valor final após " + periodo + " meses: " + saldo.toFixed(2) + " Reais.");
+const formParcela = document.getElementById("formParcela");
+
+if(formParcela){
+    formParcela.addEventListener("submit", function(evento){
+        evento.preventDefault();
+
+        const valor = lerNumero(document.getElementById("valor").value);
+        const parcelas = Number(document.getElementById("parcelas").value);
+
+        if(isNaN(valor) || valor <= 0){
+            mostrarErro("Informe um valor de compra válido (ex.: 1200,00).");
+        } else if(!Number.isInteger(parcelas) || parcelas <= 0){
+            mostrarErro("Quantidade de parcelas inválida. Informe um inteiro maior que zero.");
+        } else {
+            mostrarResultado("Resultado",
+                [["Valor total:", moeda(valor)],
+                 ["Quantidade de parcelas:", String(parcelas)]],
+                "Valor de cada parcela:", moeda(calcularValorParcela(valor, parcelas)));
+        }
+    });
+}
+
+/*SIMULADOR DE INVESTIMENTOS*/
+
+const formInvestimento = document.getElementById("simulaInvestimento");
+
+if(formInvestimento){
+    formInvestimento.addEventListener("submit", function(evento){
+        evento.preventDefault();
+
+        const inicial = lerNumero(document.getElementById("inicial").value);
+        const aporte = lerNumero(document.getElementById("aporte").value);
+        const taxa = lerNumero(document.getElementById("taxa").value);
+        const meses = Number(document.getElementById("periodo").value);
+
+        if(isNaN(inicial) || isNaN(aporte) || isNaN(taxa) || inicial < 0 || aporte < 0 || taxa < 0){
+            mostrarErro("Informe valores numéricos válidos, sem números negativos.");
+        } else if(!Number.isInteger(meses) || meses <= 0){
+            mostrarErro("Informe um período em meses válido (inteiro maior que zero).");
+        } else {
+            const saldo = calcularSaldoFinal(inicial, aporte, taxa, meses);
+            const investido = inicial + aporte * meses;
+
+            mostrarResultado("Resultado da Simulação",
+                [["Total investido:", moeda(investido)],
+                 ["Rendimento obtido:", moeda(saldo - investido)]],
+                "Saldo final:", moeda(saldo));
+        }
+    });
+}
+
+/*DIVISOR DE DESPESAS  */
+
+const despesas = [];   
+
+function desenharLista(){
+    const lista = document.getElementById("listaDespesas");
+    lista.textContent = "";
+
+    if(despesas.length === 0){
+        const vazio = document.createElement("li");
+        vazio.className = "vazio";
+        vazio.textContent = "Nenhuma despesa cadastrada.";
+        lista.appendChild(vazio);
+        return;
+    }
+
+    for(let i = 0; i < despesas.length; i++){
+        const item = document.createElement("li");
+
+        const desc = document.createElement("span");
+        desc.className = "desc";
+        desc.textContent = despesas[i].descricao;
+
+        const valor = document.createElement("strong");
+        valor.textContent = moeda(despesas[i].valor);
+
+        const botao = document.createElement("button");
+        botao.type = "button";
+        botao.className = "btn-remover";
+        botao.textContent = "Remover";
+        botao.addEventListener("click", function(){
+            despesas.splice(i, 1);   // remove a despesa da posição i
+            atualizarTela();
+        });
+
+        item.append(desc, valor, botao);
+        lista.appendChild(item);
     }
 }
 
-function dividirDespesas(){
+function atualizarResumo(){
+    const area = document.getElementById("resultado");
 
-    let pessoas = Number(document.divideDespesas.pessoas.value);
-
-    if(pessoas <= 0){
-
-        alert("Insira a quantidade de pessoas");
-
-    } else {
-
-        let total = 0;
-        let quantidade = 0;
-        let despesa;
-
-        do {
-            despesa = Number(prompt("Informe o valor da despesa (digite 0 para encerrar):"));
-
-            if(despesa > 0){
-                total = total + despesa;   
-                quantidade++;             
-            } else if(despesa != 0){
-                alert("Valor inválido. Digite um número maior que zero.");
-            }
-
-        } while(despesa != 0);
-
-        let resultado = total / pessoas;
-
-        alert(" Total das despesas: " + total.toFixed(2) +
-              " Reais, em " + quantidade + " despesas. Dividido entre " + pessoas +
-              " pessoas, cada uma deve pagar: " + resultado.toFixed(2) + " Reais.");
+    if(despesas.length === 0){
+        area.className = "resultado";
+        area.textContent = "";
+        return;
     }
+
+    const total = somarDespesas(despesas);
+    const pessoas = Number(document.getElementById("pessoas").value);
+    const pessoasValidas = Number.isInteger(pessoas) && pessoas > 0;
+
+    mostrarResultado("Resumo da divisão",
+        [["Total das despesas:", moeda(total)],
+         ["Quantidade de pessoas:", pessoasValidas ? String(pessoas) : "—"]],
+        "Valor por pessoa:", pessoasValidas ? moeda(total / pessoas) : "Informe as pessoas");
 }
-                                    
-                                
+
+function atualizarTela(){
+    desenharLista();
+    atualizarResumo();
+}
+
+const formDespesas = document.getElementById("formDespesas");
+
+if(formDespesas){
+    formDespesas.addEventListener("submit", function(evento){
+        evento.preventDefault();
+
+        const descricao = document.getElementById("descricao").value.trim();
+        const valor = lerNumero(document.getElementById("valor").value);
+        const aviso = document.getElementById("aviso");
+
+        if(descricao === ""){
+            aviso.textContent = "Informe a descrição da despesa.";
+        } else if(isNaN(valor) || valor <= 0){
+            aviso.textContent = "Informe um valor válido, maior que zero (ex.: 80,50).";
+        } else {
+            aviso.textContent = "";
+            despesas.push({ descricao: descricao, valor: valor });
+
+            document.getElementById("descricao").value = "";
+            document.getElementById("valor").value = "";
+            document.getElementById("descricao").focus();
+
+            atualizarTela();
+        }
+    });
+
+    // atualiza o valor por pessoa enquanto a pessoa digita a quantidade
+    document.getElementById("pessoas").addEventListener("input", atualizarResumo);
+
+    atualizarTela();   // mostra "Nenhuma despesa cadastrada." ao abrir
+} 
 
                                
                                 
